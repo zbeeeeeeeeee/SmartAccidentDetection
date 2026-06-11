@@ -166,6 +166,13 @@ body {
   justify-content: center;
 }
 
+.compress-info {
+  margin: 10px 0 0;
+  font-size: 0.82rem;
+  color: var(--c-success, #22c55e);
+  text-align: center;
+}
+
 /* ========== Buttons ========== */
 .btn {
   display: inline-flex;

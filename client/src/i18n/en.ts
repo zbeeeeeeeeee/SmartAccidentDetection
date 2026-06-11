@@ -8,6 +8,7 @@ export default {
     dropzone: "Drag image here or",
     clickUpload: "click to upload",
     maxSize: "Max 10MB",
+    compressed: "Compressed: {original} → {compressed}",
     submit: "Start Analysis",
     reselect: "Reselect",
   },

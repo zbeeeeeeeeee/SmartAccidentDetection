@@ -2,6 +2,7 @@
 import { ref } from "vue";
 import { useI18n } from "../i18n";
 import type { Locale } from "../i18n";
+import { compressImage, formatSize } from "../utils/imageCompress";
 
 const { t, locale, setLocale, locales, localeLabels } = useI18n();
 
@@ -11,6 +12,7 @@ const fileInput = ref<HTMLInputElement>();
 const previewUrl = ref("");
 const selectedFile = ref<File | null>(null);
 const isDragOver = ref(false);
+const compressInfo = ref(""); // 压缩提示文字
 
 function onFileChange(e: Event) {
   const input = e.target as HTMLInputElement;
@@ -19,11 +21,28 @@ function onFileChange(e: Event) {
   }
 }
 
-function handleFile(file: File) {
-  selectedFile.value = file;
+async function handleFile(file: File) {
+  compressInfo.value = "";
+
+  try {
+    const result = await compressImage(file);
+
+    selectedFile.value = result.file;
+    if (result.wasCompressed) {
+      compressInfo.value = t("upload.compressed", {
+        original: formatSize(result.originalSize),
+        compressed: formatSize(result.compressedSize),
+      });
+    }
+  } catch {
+    // 压缩失败时回退使用原始文件
+    selectedFile.value = file;
+  }
+
+  // 用压缩后的文件（或原始文件）生成预览
   const reader = new FileReader();
   reader.onload = () => { previewUrl.value = reader.result as string; };
-  reader.readAsDataURL(file);
+  reader.readAsDataURL(selectedFile.value);
 }
 
 function onDrop(e: DragEvent) {
@@ -37,6 +56,7 @@ function onDrop(e: DragEvent) {
 function onReset() {
   selectedFile.value = null;
   previewUrl.value = "";
+  compressInfo.value = "";
   if (fileInput.value) fileInput.value.value = "";
 }
 
@@ -88,6 +108,8 @@ function onSubmit() {
           </div>
           <img v-else :src="previewUrl" class="preview-img" alt="预览" />
         </div>
+
+        <p v-if="compressInfo" class="compress-info">{{ compressInfo }}</p>
 
         <div class="upload-actions">
           <button type="submit" class="btn btn-primary" :disabled="!selectedFile">

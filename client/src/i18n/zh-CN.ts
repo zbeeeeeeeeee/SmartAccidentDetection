@@ -8,6 +8,7 @@ export default {
     dropzone: "拖拽图片到此处或",
     clickUpload: "点击上传",
     maxSize: "最大 10MB",
+    compressed: "已压缩：{original} → {compressed}",
     submit: "开始分析",
     reselect: "重新选择",
   },

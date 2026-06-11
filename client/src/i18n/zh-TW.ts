@@ -8,6 +8,7 @@ export default {
     dropzone: "拖曳圖片到此處或",
     clickUpload: "點擊上傳",
     maxSize: "最大 10MB",
+    compressed: "已壓縮：{original} → {compressed}",
     submit: "開始分析",
     reselect: "重新選擇",
   },
