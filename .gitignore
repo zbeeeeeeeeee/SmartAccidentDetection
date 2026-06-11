@@ -1,0 +1,52 @@
+# ── Dependencies ──────────────────────────────────────────
+node_modules/
+.pnpm/
+.pnpm-store/
+.bin/
+
+# ── Build output ──────────────────────────────────────────
+dist/
+client/dist/
+
+# ── Environment & secrets ─────────────────────────────────
+.env
+.env.local
+.env.*.local
+
+# ── Logs ───────────────────────────────────────────────────
+*.log
+logs/
+
+# ── Runtime data ───────────────────────────────────────────
+data/lancedb/
+
+# ── IDE & editors ──────────────────────────────────────────
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.project
+.classpath
+.settings/
+
+# ── OS junk ────────────────────────────────────────────────
+Thumbs.db
+.DS_Store
+Desktop.ini
+$RECYCLE.BIN/
+
+# ── TypeScript ─────────────────────────────────────────────
+*.tsbuildinfo
+
+# ── Vite ───────────────────────────────────────────────────
+.vite/
+
+# ── Testing & coverage ─────────────────────────────────────
+coverage/
+.nyc_output/
+
+# ── Temp / misc ────────────────────────────────────────────
+*.tmp
+*.temp
+.cache/
